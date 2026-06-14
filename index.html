@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia - 2 Años Juntos</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff758f;
+            --bg-color: #fff0f3;
+            --text-color: #2b2d42;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* --- CONTADOR DE TIEMPO --- */
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            display: inline-flex;
+            gap: 15px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        /* --- REPRODUCTOR CASSETTE VINTAGE --- */
+        .player-container {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0 10px 0;
+        }
+
+        .cassette {
+            width: 280px;
+            height: 160px;
+            background-color: #2b2d42;
+            border-radius: 12px;
+            border: 4px solid #1a1a24;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cassette:hover {
+            transform: scale(1.02);
+        }
+
+        .cassette-label {
+            width: 100%;
+            height: 55px;
+            background: linear-gradient(to bottom, #fff 60%, var(--secondary-color) 60%);
+            border-radius: 4px;
+            border: 2px solid #1a1a24;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .cassette-title {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #2b2d42;
+            text-align: center;
+            padding: 2px;
+        }
+
+        .cassette-wheels {
+            width: 70%;
+            height: 35px;
+            background-color: #1a1a24;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .wheel {
+            width: 24px;
+            height: 24px;
+            background-color: #fff;
+            border-radius: 50%;
+            border: 4px dotted #2b2d42;
+        }
+
+        /* Animación de rotación cuando suena la música */
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .playing .wheel {
+            animation: spin 3s linear infinite;
+        }
+
+        .play-icon-overlay {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            top: 75%;
+            pointer-events: none;
+        }
+
+        /* Ocultar el tag de video/audio de la vista */
+        #bg-music {
+            display: none;
+        }
+
+        /* --- LÍNEA DE TIEMPO --- */
+        .timeline-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--secondary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .milestone {
+            padding: 20px 0;
+            position: relative;
+            width: 50%;
+            clear: both;
+        }
+
+        .milestone.left {
+            float: left;
+            padding-right: 40px;
+        }
+
+        .milestone.right {
+            float: right;
+            padding-left: 40px;
+        }
+
+        .milestone::after {
+            content: '❤️';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            right: -14px;
+            top: 33px;
+            background: var(--bg-color);
+            font-size: 14px;
+            text-align: center;
+            line-height: 24px;
+            z-index: 1;
+        }
+
+        .milestone.right::after {
+            left: -10px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.15);
+        }
+
+        .date {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .image-grid {
+            display: grid;
+            gap: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .grid-1 { grid-template-columns: 1fr; }
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+
+        .image-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .image-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        .interactive-card {
+            cursor: pointer;
+            border: 2px dashed var(--primary-color);
+            background-color: #fff5f6;
+        }
+
+        .interactive-card .image-grid img {
+            object-fit: contain;
+            background-color: #111;
+            padding: 10px;
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        }
+
+        .modal-content h4 {
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+            color: var(--text-color);
+        }
+
+        .modal-content p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .file-input-label {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .file-input-label:hover {
+            background-color: #e03a5c;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .close-btn {
+            margin-top: 15px;
+            display: inline-block;
+            color: #888;
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-container::after {
+                left: 30px;
+            }
+            .milestone {
+                width: 100%;
+                float: none !important;
+                padding-left: 60px !important;
+                padding-right: 0 !important;
+            }
+            .milestone::after {
+                left: 18px !important;
+                right: auto !important;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            .image-grid img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Nuestra Línea de Tiempo</h1>
+        <p>2 Años de Risas, Aventuras y un Amor Incondicional ❤️</p>
+
+        <!-- CONTADOR DE TIEMPO JUNTOS -->
+        <div class="countdown-box">
+            <div class="countdown-item">
+                <span class="countdown-number" id="years">0</span>
+                <span class="countdown-label">Años</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="months">0</span>
+                <span class="countdown-label">Meses</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">0</span>
+                <span class="countdown-label">Días</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">0</span>
+                <span class="countdown-label">Horas</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">0</span>
+                <span class="countdown-label">Min</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="seconds">0</span>
+                <span class="countdown-label">Seg</span>
+            </div>
+        </div>
+
+        <!-- REPRODUCTOR DE CASSETTE -->
+        <div class="player-container">
+            <div class="cassette" id="cassette-player" onclick="toggleMusic()">
+                <div class="cassette-label">
+                    <span class="cassette-title">🎵 Nuestro Mix Favorito Vol. 1</span>
+                    <div class="cassette-wheels">
+                        <div class="wheel"></div>
+                        <div class="wheel"></div>
+                    </div>
+                </div>
+                <div class="play-icon-overlay" id="play-status-icon">▶️</div>
+            </div>
+        </div>
+
+        <!-- ELEMENTO MULTIMEDIA OCULTO (.mp4) -->
+        <video id="bg-music" loop>
+            <source src="cancion.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de este archivo.
+        </video>
+    </header>
+
+    <div class="timeline-container">
+
+        <!-- HITO 1 -->
+        <div class="milestone left">
+            <div class="card">
+                <span class="date">Finales de 2023</span>
+                <h3>El gran día del cine.</h3>
+                <p>"Ese día en el cine, entre luces y sombras, me di cuenta de algo increíble: me gustabas de verdad. Fue un momento mágico que atesoraré por siempre."</p>
+                <div class="image-grid grid-1">
+                    <img src="Foto 1.jpg" alt="El gran día del cine">
+                </div>
+            </div>
+        </div>
+
+        <!-- HITO 2 -->
+        <div class="milestone right">
+            <div class="card">
+                <span class="date">02 de Febrero de 2024</span>
+                <h3>Disimulando que no nos gustamos.</h3>
+                <p>"Intentando actuar normales y disimular que no nos gustábamos... Spoiler: éramos muy malos en eso, jajaja. Una foto increíble que delata por completo lo que ya sentíamos."</p>
+                <div class="image-grid grid-1">
+                    <img src="disimulando.jpeg" alt="Disimulando">
+                </div>
+            </div>
+        </div>
+
+        <!-- HITO 3 -->
+        <div class="milestone left">
+            <div class="card">
+                <span class="date">Julio de 2024</span>
+                <h3>Cuando mi familia te conoció formalmente en un almuerzo.</h3>
+                <p>"Un almuerzo súper especial y un paso muy importante para los dos... ¡Esta fue la foto que llegó con orgullo al grupo familiar! Un día lleno de nervios, pero sobre todo de mucha calidez."</p>
+                <div class="image-grid grid-2">
+                    <img src="Foto 3.jpg" alt="Almuerzo familiar 1">
+                    <img src="20240713.jpg" alt="Almuerzo familiar 2">
+                </div>
+            </div>
+        </div>
+
+        <!-- HITO 4 -->
+        <div class="milestone right">
+            <div class="card">
+                <span class="date">Septiembre de 2024</span>
+                <h3>Primera cita juntos.</h3>
+                <p>"Nuestra primera cita oficial... ¡y qué rico estaba ese helado, jaja! El inicio de muchas salidas compartiendo risas y momentos inolvidables juntos."</p>
+                <div class="image-grid grid-1">
+                    <img src="WhatsApp Image 2026-06-13 at 10.50.55 PM (2).jpeg" alt="Primera cita">
+                </div>
+            </div>
+        </div>
+
+        <!-- HITO 5 -->
+        <div class="milestone left">
+            <div class="card">
+                <span class="date">Noviembre de 2024</span>
+                <h3>Cuando dormimos juntos por primera vez.</h3>
+                <p>"Ese día que el cansancio nos ganó por completo... ¡Ya no podíamos más, jajaja! Un momento súper tierno que refleja la paz y la comodidad de estar juntos."</p>
+                <div class="image-grid grid-1">
+                    <img src="WhatsApp Image 2026-06-14 at 7.37.21 AM.jpeg" alt="Durmiendo juntos">
+                </div>
+            </div>
+        </div>
+
+        <!-- HITO 6 -->
+        <div class="milestone right">
+            <div class="card">
+                <span class="date">05 de Febrero de 2025</span>
+                <h3>El dia que creamos la foto perfecta.</h3>
+                <p>"El día que creamos la foto perfecta y terminamos riéndonos con un: 'Amor, ¿cómo me trago una foto?', jajaja. Una tarde espontánea que nos recuerda lo bien que la pasamos cuando estamos juntos."</p>
+                <div class="image-grid grid-2">
+                    <img src="5 de febrero.jpeg" alt="La foto perfecta 1">
+                    <img src="Foto 6.jpg" alt="La foto perfecta 2">
+                </div>
+            </div>
+        </div>
+
+        <!-- HITO 7 -->
+        <div class="milestone left">
+            <div class="card">
+                <span class="date">15 de Febrero de 2025</span>
+                <h3>Primer dia del amor y la amistad juntos.</h3>
+                <p>"Celebrando nuestro primer Día del Amor y la Amistad juntos... ¡un día hermoso que también marcó el nacimiento oficial de Flofi! Caminar de tu mano es mi parte favorita de cada día."</p>
+                <div class="image-grid grid-2">
+                    <img src="Flofi.jpeg" alt="Flofi">
+                    <img src="WhatsApp Image 2026-06-13 at 10.50.56 PM (4).jpeg" alt="San Valentín">
+                </div>
+            </div>
+        </div>
+
+        <!-- HITO 8 -->
+        <div class="milestone right">
+            <div class="card">
+                <span class="date">11 de Marzo y 15 de Junio de 2025</span>
+                <h3>Un nuevo año de vida para ambos y nuestro primer año como pareja.</h3>
+                <p>"Festejar nuestros primeros cumpleaños juntos fue una completa aventura... ¡y obviamente no podía faltar Chimuelooooo! Dos fechas súper especiales que se quedan guardadas en el corazón."</p>
+                <div class="image-grid grid-2">
+                    <img src="cumple 2025.jpeg" alt="Cumpleaños 1">
+                    <img src="WhatsApp Image 2026-06-13 at 10.50.56 PM (1).jpeg" alt="Cumpleaños 2">
+                </div>
+            </div>
+        </div>
+
+        <!-- HITO 9 -->
+        <div class="milestone left">
+            <div class="card">
+                <span class="date">22 de Agosto de 2025</span>
+                <h3>Asistiendo a una boda juntos.</h3>
+                <p>"Vestirse de gala para compartir un momento tan lindo... Estabas más preciosa de lo habitual ese día (si es que eso es posible). Una noche mágica que nos hizo soñar e imaginar muchísimas cosas hermosas para nuestro futuro."</p>
+                <div class="image-grid grid-2">
+                    <img src="2026-06-13 at 10.50.53.jpeg" alt="Boda 1">
+                    <img src="boda.jpeg" alt="Boda 2">
+                </div>
+            </div>
+        </div>
+
+        <!-- HITO 10 -->
+        <div class="milestone right">
+            <div class="card">
+                <span class="date">30 de Diciembre de 2025</span>
+                <h3>Yendo a ver Avatar 3.</h3>
+                <p>"Despidiendo el año en el cine y viendo Avatar 3 un día antes de terminar el 2025... Siempre dejando todo para última hora, ¡como debe ser! Otra aventura de último minuto que cerramos con risas y cotufas."</p>
+                <div class="image-grid grid-2">
+                    <img src="cine 1.jpeg" alt="Avatar 1">
+                    <img src="cine 2.jpeg" alt="Avatar 2">
+                </div>
+            </div>
+        </div>
+
+        <!-- HITO 11 (INTERACTIVO) -->
+        <div class="milestone left">
+            <div class="card interactive-card" id="final-milestone" onclick="openModal()">
+                <span class="date">14 de Junio de 2026</span>
+                <h3>2 años de una muy feliz union. ¡Te amo!</h3>
+                <p>"¡Felices 2 años juntos! Hemos recorrido un camino hermoso lleno de risas, complicidad y momentos perfectos. Hoy celebramos nuestra historia y dejamos este espacio abierto... ¿Me ayudas a completarlo con nuestra próxima foto favorita?"</p>
+                <div class="image-grid grid-1">
+                    <img src="interrogacion.webp" id="target-image" alt="¿Nuestra nueva foto?">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- VENTANA MODAL PARA CARGAR LA FOTO -->
+    <div class="modal" id="upload-modal">
+        <div class="modal-content">
+            <h4>¡Feliz Aniversario! ❤️</h4>
+            <p>Elige la foto perfecta de hoy para inmortalizarla en nuestra línea de tiempo.</p>
+            <label for="file-input" class="file-input-label">Seleccionar Foto</label>
+            <input type="file" id="file-input" accept="image/*" onchange="handleImage(event)">
+            <br>
+            <span class="close-btn" onclick="closeModal(event)">Cerrar sin cambiar</span>
+        </div>
+    </div>
+
+    <script>
+        // --- CONTROL DEL REPRODUCTOR (MP4) ---
+        const media = document.getElementById('bg-music');
+        const cassette = document.getElementById('cassette-player');
+        const statusIcon = document.getElementById('play-status-icon');
+
+        function toggleMusic() {
+            if (media.paused) {
+                media.play().then(() => {
+                    cassette.classList.add('playing');
+                    statusIcon.innerText = '⏸️';
+                }).catch(err => console.log("Error al reproducir: ", err));
+            } else {
+                media.pause();
+                cassette.classList.remove('playing');
+                statusIcon.innerText = '▶️';
+            }
+        }
+
+        // --- CÁLCULO DEL CONTADOR ---
+        // Fecha de inicio: 14 de Junio de 2024
+        const startDate = new Date('2024-06-14T00:00:00');
+
+        function updateCountdown() {
+            const now = new Date();
+            let diffMs = now - startDate;
+
+            if (diffMs < 0) diffMs = 0;
+
+            // Totales en unidades fijas simples
+            let totalSeconds = Math.floor(diffMs / 1000);
+            let totalMinutes = Math.floor(totalSeconds / 60);
+            let totalHours = Math.floor(totalMinutes / 60);
+            
+            // Cálculo exacto de Años y Meses usando el calendario
+            let curYear = startDate.getFullYear();
+            let curMonth = startDate.getMonth(); // 0-11
+            let curDay = startDate.getDate();
+
+            let targetYear = now.getFullYear();
+            let targetMonth = now.getMonth();
+            let targetDay = now.getDate();
+
+            let yearsDiff = targetYear - curYear;
+            let monthsDiff = targetMonth - curMonth;
+
+            if (monthsDiff < 0) {
+                yearsDiff--;
+                monthsDiff += 12;
+            }
+
+            // Validar el día exacto del mes
+            if (targetDay < curDay) {
+                monthsDiff--;
+                if (monthsDiff < 0) {
+                    yearsDiff--;
+                    monthsDiff += 12;
+                }
+                // Conseguir los días del mes anterior
+                let prevMonth = new Date(targetYear, targetMonth, 0).getDate();
+                var daysDiff = (prevMonth - curDay) + targetDay;
+            } else {
+                var daysDiff = targetDay - curDay;
+            }
+
+            // Extraer el residuo de Horas, Minutos y Segundos
+            let hoursDiff = now.getHours() - startDate.getHours();
+            let minsDiff = now.getMinutes() - startDate.getMinutes();
+            let secsDiff = now.getSeconds() - startDate.getSeconds();
+
+            if (secsDiff < 0) { minsDiff--; secsDiff += 60; }
+            if (minsDiff < 0) { hoursDiff--; minsDiff += 60; }
+            if (hoursDiff < 0) { hoursDiff += 24; } // Asumiendo ajuste diario de desborde por los días
+
+            // Renderizado en el HTML
+            document.getElementById('years').innerText = yearsDiff;
+            document.getElementById('months').innerText = monthsDiff;
+            document.getElementById('days').innerText = daysDiff;
+            document.getElementById('hours').innerText = hoursDiff;
+            document.getElementById('minutes').innerText = minsDiff;
+            document.getElementById('seconds').innerText = secsDiff;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // --- CONTROL DEL MODAL (HITO INTERACTIVO) ---
+        function openModal() {
+            document.getElementById('upload-modal').style.display = 'flex';
+        }
+
+        function closeModal(event) {
+            event.stopPropagation();
+            document.getElementById('upload-modal').style.display = 'none';
+        }
+
+        function handleImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgElement = document.getElementById('target-image');
+                    imgElement.src = e.target.result;
+                    imgElement.style.objectFit = 'cover';
+                    imgElement.style.padding = '0';
+                }
+                reader.readAsDataURL(file);
+            }
+            document.getElementById('upload-modal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('upload-modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
